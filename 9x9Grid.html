@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9x9 Grid Matrix - Cognitive Safamu</title>
+  <link rel="stylesheet" href="9x9Grid.css">
+  <link rel="icon" href="Cognitive Safamu Logo.png">
+</head>
+<body>
+<main>
+  <a class="home" href="index.html">← Home</a>
+
+  <header class="game-header">
+    <h1 class="brand">COGNITIVE SAFAMU</h1>
+    <h2 class="grid-title">9x9 SAFAMU GRID MATRIX</h2>
+    <span class="level-badge">LEVEL 7 · MASTER</span>
+  </header>
+
+  <section class="card level-description">
+  <h3>Challenging Cognitive Process </h3>
+  <p>Sixteen numbers now compete for your attention. Keep your focus steady, scan the whole grid, and find each number in order without losing your place, Accuracy matters more than speed at this level.</p>
+</section>
+
+  <section class="card settings">
+    <label>Time limit (seconds): <input id="timeLimit" type="number" min="10" max="600" value="60"></label>
+    <label class="check"><input id="skipCountdown" type="checkbox"> Skip countdown</label>
+  </section>
+
+  <section class="card game">
+    <div class="live">
+      <div><span>Time left</span><strong id="timeLeft">60.0</strong></div>
+      <div><span>Found</span><strong id="found">0</strong></div>
+      <div><span>Find next</span><strong id="findNext">1</strong></div>
+    </div>
+    <div class="track"><div id="bar"></div></div>
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+      <div id="countdown" class="countdown" hidden>3</div>
+      <div id="trophyPopup" class="trophy-popup" hidden>
+  <div class="trophy-card">
+    <div class="trophy-icon">🏆</div>
+    <h3>Perfect round!</h3>
+    <p id="trophyText">No mistakes</p>
+  </div>
+</div>
+    </div>
+    <p id="msg" class="msg">Press PLAY when you are ready.</p>
+    <div class="buttons">
+      <button id="playBtn" class="play">PLAY</button>
+      <button id="pauseBtn" disabled>PAUSE</button>
+      <button id="quitBtn" disabled>QUIT</button>
+      <button id="nextLevelBtn" class="next-level-btn" hidden>NEXT LEVEL ➜</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3>Overview</h3><button id="resetBtn" class="small">Reset</button></div>
+    <div class="tiles">
+      <div class="tile"><span>Games played</span><strong id="ovGames">0</strong></div>
+      <div class="tile"><span>Best score</span><strong id="ovBest">–</strong></div>
+      <div class="tile"><span>Average speed</span><strong id="ovSpeed">–</strong><em>numbers/min</em></div>
+      <div class="tile"><span>Accuracy</span><strong id="ovAcc">–</strong></div>
+      <div class="tile"><span>Total mistakes</span><strong id="ovMistakes">0</strong></div>
+      <div class="tile"><span>Quit sessions</span><strong id="ovQuits">0</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Performance analysis</h3>
+    <canvas id="graph" width="640" height="240"></canvas>
+    <p class="improve"><span id="improve" class="badge">–</span> <span id="improveText"></span></p>
+    <div class="tiles">
+      <div class="tile"><span>Consistency</span><strong id="consistency">–</strong></div>
+      <div class="tile"><span>Best streak (no error)</span><strong id="bestStreak">–</strong></div>
+      <div class="tile"><span>Daily practice streak</span><strong id="dailyStreak">0 days</strong></div>
+      <div class="tile"><span>Best speed</span><strong id="bestSpeed">–</strong><em>numbers/min</em></div>
+    </div>
+
+    <h3>Grid-size breakdown</h3>
+    <table>
+      <thead><tr><th>Grid</th><th>Best score</th><th>Accuracy</th><th>Games</th></tr></thead>
+      <tbody id="breakdownBody"></tbody>
+    </table>
+    <p class="note">Each grid keeps its own games. Tap a row to open that grid.</p>
+  </section>
+
+  <section class="card">
+    <h3>Session history</h3>
+    <p class="note">Tap a row to see the full details of that game.</p>
+    <table>
+      <thead><tr><th>Date</th><th>Found</th><th>Errors</th><th>Accuracy</th><th>Speed</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </section>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     <!-- BOTTOM OF THE PAGE: Footer -->
+      <footer class="footer">
+        <!-- LEFT: Name with Copyright -->
+         <div class="footer-left"> 
+          <div class="logo"> KENDRICK <span> MUFASA </span></div>
+          <p class = "copyright"> &copy; 2026 Mufasa INC  </p>
+         </div>
+
+
+
+
+
+
+
+        <!-- RIGHT: Social Media Links -->
+         
+          <div class="footer-right">
+       
+         <div class="socials">
+          <p class="socials-text"> CONNECT WITH ME </p>
+
+          <!-- YouTube Link -->
+          <a href="https://www.youtube.com/@KendrickMufasaLIVE" target="_blank">YOUTUBE</a>
+
+          <!-- TikTok Link -->
+          <a href="https://www.tiktok.com/@kendrick_mufasa" target="_blank">TIKTOK</a>
+
+          <!-- TWITCH Link -->
+          <a href="https://www.twitch.tv/kendrick_mufasa" target="_blank">TWITCH</a>
+
+          <!-- Instagram Link -->
+          <a href="https://www.instagram.com/kendrick_mufasa/" target="_blank">INSTAGRAM</a>
+
+          <!-- Twitter Link -->
+          <a href="https://x.com/kendrick_mufasa" target="_blank">X</a>
+
+          <!-- GITHUB Link -->
+          <a href="https://www.github.com/kendrick-mufasa/" target="_blank">GITHUB</a>
+
+          <!-- Stack Overflow Link -->
+          <a href="https://stackoverflow.com/users/33062324/kendrick_mufasa" target="_blank">STACK OVERFLOW</a>
+
+          <!-- LinkedIn Link -->
+          <a href="https://www.linkedin.com/in/kendrick_mufasa/" target="_blank">LINKEDIN</a>
+         
+         </div>
+
+        </div>
+
+      </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="9x9Grid.js"></script>
+</body>
+</html>
+
+
