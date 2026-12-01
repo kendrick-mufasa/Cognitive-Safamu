@@ -7,8 +7,8 @@ body {
   font-size: 1rem;
   overflow-x: hidden;     /* was "0", which does nothing */
   background:
-    radial-gradient(circle at 20% 10%, #12366B, transparent 50%),
-    linear-gradient(160deg, #12366B 0%, #08244e 100%);
+  radial-gradient(circle at 20% 0%, #1a3a6e 0%, transparent 55%),
+  linear-gradient(135deg, #14294A 0%, #0B1730 50%, #050B18 100%);
   background-attachment: fixed;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -59,7 +59,7 @@ h1, .background-text { font-size: clamp(2rem, 8vw, 5rem); }
   .nav a, .socials a
   {
    text-decoration: none;
-   color: white;
+   color: #f8fafc;
    font-size: 20px;
    letter-spacing: 1px;
    position: relative;
@@ -956,16 +956,310 @@ h1, .background-text { font-size: clamp(2rem, 8vw, 5rem); }
 
 
 
-
-
-
-
-
-
-
-
 @media (max-width: 600px) {
   .nav { padding: 12px 16px; }
   .nav a, .nav button { font-size: 0.95rem; }
   .dropdown-menu { right: 0; max-width: 90vw; }   /* keeps the Grids menu on screen */
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+  --bg: #101D35;
+  --card: #192D4B;
+  --accent: #FFD43B;
+  --cell: #FFFFFF;
+  --text: #F5F7FA;
+  --text-2: #B8C7DA;
+}
+
+
+
+
+
+/* Card titles and text: gold, not dark */
+.grids > * {
+  color: var(--accent);
+  text-align: center;
+  background: linear-gradient(160deg, #1f3a63, #162946);
+  border: 1px solid rgba(255, 212, 59, 0.25);
+  border-radius: 20px;
+  
+}
+
+/* Only the numbers inside the cells are dark */
+.grids td,
+.grids .cell {
+  color: #000;
+}
+
+
+
+
+
+/* Gold PLAY button */
+.grids button {
+  background: var(--accent);
+  color: #101D35;
+  border: none;
+  border-radius: 10px;
+ 
+  font-weight: 700;
+  cursor: pointer;
+}
+.grids button:hover { filter: brightness(1.1); }
+
+
+
+
+
+
+
+/* 2. Cards start at the same top and match heights in each row */
+.grids {
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* 3. Same padding and spacing inside every card */
+.grids > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+/* 4. PLAY buttons: same width, pinned to the bottom of each card */
+.grids button {
+  width: 100%;
+  max-width: 160px;
+  margin-top: auto;
+}
+
+
+
+
+/* Background Text for "WELOME TO COGNITIVE SAFAMU */
+.background-text {
+  color: #A9BED5 !important;
+  opacity: 0.5 !important;
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+.hero-card {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 40px auto 24px;
+  padding: 36px 32px;
+
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.hero-brand {
+  color: #FFD43B;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.hero-sub {
+  color: #C5D3EA;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hero-desc {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  text-align: center;
+  color: #fff;
+  font-size: 2.1rem;
+  line-height: 1.7;
+}
+
+
+
+
+
+
+
+/* WELCOME INTRODUCTION TEXT */
+.welcome-intro{
+  position:relative;
+  height:0;                 /* takes no space, so nothing is pushed down */
+  margin:0; padding:0;
+  animation:welcomeFade 1s ease both;
+}
+.spin-badge{
+  position:absolute;
+  right:40px;               /* distance from the right edge */
+  top:40px;                 /* moves the circle up or down */
+  width : 220px; height: 220px;
+  display:flex; justify-content:center; align-items:center;
+  border-radius:50%; background: #192D4B;  
+  box-shadow: 0 0 35px rgba(255,212,59,.25);
+}
+.spin-ring{
+  position:absolute; inset:0; width:100%; height:100%;
+  animation:ringSpin 14s linear infinite;
+}
+.spin-ring text{
+  fill:#FFD43B; font-size:19px; font-weight:700;
+  font-family:inherit;
+}
+.spin-brain{
+  font-size:78px; line-height:1;
+  animation:brainPulse 2.4s ease-in-out infinite;
+}
+.welcome-title{
+  color:#FFD43B; font-size:1.5rem; letter-spacing:2px;
+  margin:20px 0 6px;
+}
+.welcome-by{
+  color:#F5F7FA; font-size:1.15rem; letter-spacing:4px; margin:0;
+}
+@keyframes ringSpin{ to{ transform:rotate(360deg); } }
+@keyframes brainPulse{ 50%{ transform:scale(1.12); } }
+@keyframes welcomeFade{ from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:none;} }
+
+
+
+
+
+
+/* ---------- intro loader ---------- */
+#introLoader{
+  position:fixed; inset:0; background:#000; z-index:99999;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:24px;
+  transition:opacity .8s ease, visibility .8s;
+}
+#introLoader.done{ opacity:0; visibility:hidden; }
+#introLoader .intro-box{ text-align:center; }
+#introLoader h1{
+  font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+  font-size:clamp(22px,6vw,44px);
+  letter-spacing:.18em; line-height:1.4; font-weight:400;
+  color:#fff; margin:0; visibility:hidden;
+  text-shadow:0 0 12px rgba(255,255,255,.6);
+}
+#introLoader #introBy{
+  font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+  font-size:clamp(14px,3vw,24px);
+  letter-spacing:.3em; font-weight:400;
+  color:#fff; margin:18px 0 0; visibility:hidden;
+  text-shadow:0 0 10px rgba(255,255,255,.5);
+}
+#introLoader .intro-ch{
+  display:inline-block; opacity:0; transform:translateY(14px);
+  animation:introIn .5s ease forwards;
+}
+@keyframes introIn{ to{ opacity:1; transform:none; } }
+
+/* ---------- rotating circle on phones ---------- */
+@media (max-width: 768px){
+  .welcome-intro{
+    height:auto;
+    display:flex; justify-content:center;
+    padding:16px 0 4px;
+  }
+  .spin-badge{
+    position:relative;
+    top:auto; right:auto;
+    width:130px; height:130px;
+  }
+  .spin-brain{ font-size:46px; }
+}
+
+#introLoader .intro-word{
+  display:inline-block;
+  white-space:nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

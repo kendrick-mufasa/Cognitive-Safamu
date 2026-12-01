@@ -186,5 +186,46 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(fals
     });
   });
 
-   // <- this is the existing closing line, don't add a second one
 
+
+
+(function () {
+  const loader = document.getElementById('introLoader');
+  const lines = ['introText', 'introBy']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if (!loader || !lines.length) return;
+
+  let delay = 0;
+  lines.forEach(el => {
+    const msg = el.textContent.trim();
+    el.textContent = '';
+    msg.split(' ').forEach((word, i, arr) => {
+  const w = document.createElement('span');
+  w.className = 'intro-word';
+  [...word].forEach(c => {
+    const s = document.createElement('span');
+    s.className = 'intro-ch';
+    s.textContent = c;
+    s.style.animationDelay = delay + 'ms';
+    w.appendChild(s);
+    delay += 60;
+  });
+  el.appendChild(w);
+  if (i < arr.length - 1) {
+    el.appendChild(document.createTextNode(' '));
+    delay += 60;
+  }
+});
+
+    el.style.visibility = 'visible';
+    delay += 300;                  // short pause before the next line
+  });
+
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    loader.classList.add('done');
+    document.body.style.overflow = '';
+    setTimeout(() => loader.remove(), 900);
+  }, delay + 2000);
+})();

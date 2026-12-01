@@ -43,7 +43,7 @@ function startSafamu(N) {
   const CHALLENGE_SECS = 85;
   // $ = Shortcut for document.getElementById(id)
   const $ = id => document.getElementById(id); 
-  // total = how many cells in the grid (4x4 = 16)
+  // total = how many cells in the grid (7x7 = 16)
   const total = N * N; 
   // state: "idle" | "countdown" | "playing" | "paused" (controls what buttons can do)
   let state = "idle", next = 1, errors = 0, run = 0, bestRun = 0; 
@@ -254,7 +254,7 @@ function hideTrophy() {
 
    // NEXT LEVEL rules: timer set to 10 - 85 secs, 1 - 49 found in  secs or less, no mistakes up to 49
 
-  // timerOk = the player kept the challenge timer between  and 60 secs
+  // timerOk = the player kept the challenge timer between  and 85 secs
 const timerOk = limit >= 20 && limit <= CHALLENGE_SECS;   // challenge timer rule
   // earned = timer rule + 1 - 49 within 85 secs + zero errors at 9
 const earned = timerOk && timeAt9 !== null && timeAt9 <= CHALLENGE_SECS && errorAt9 === 0;
@@ -273,7 +273,7 @@ let text = reason === "time"
   // Add the result sentence, then one line that tells the player why NEXT LEVEL did or did not unlock
 if (perfect) text += " No mistakes!";
 if (earned && N < MAX_GRID) text += " Next level unlocked!";
-else if (earned) text += " You finished the top level!";
+else if (earned) text += " You finished the top level! You are ADVANCED!";
 else if (!timerOk) text += " Set the timer to 80 - 85 secs to unlock the next level.";
 else text += " Find 1 - 49 in 85 secs to unlock the next level.";
 // show the finished message under the grid
@@ -415,8 +415,8 @@ function welcome() {
   // The message that will be typed out (\n = new line)
   const message =
     "You are welcome to Cognitive Safamu 7x7 Grid!\n" +
-    "Here, we train the brain 🧠 cognitivity to strengthen attention.\n\n" +
-    "Daily Challenge: Find 1 - 85 in 85secs.";
+    "Here, we train the brain 🧠 cognitivity to Improving Mental Agility.\n\n" +
+    "Daily Challenge: Find 1 - 49 in 85secs.";
 
   const chars = Array.from(message);       // keeps emojis in one piece
   let i = 0;

@@ -273,7 +273,7 @@ let text = reason === "time"
   // Add the result sentence, then one line that tells the player why NEXT LEVEL did or did not unlock
 if (perfect) text += " No mistakes!";
 if (earned && N < MAX_GRID) text += " Next level unlocked!";
-else if (earned) text += " You finished the top level!";
+else if (earned) text += " You finished the top level! You are Apprentice!";
 else if (!timerOk) text += " Set the timer to 35 - 40 secs to unlock the next level.";
 else text += " Find 1 - 25 in 40 secs to unlock the next level.";
 // show the finished message under the grid

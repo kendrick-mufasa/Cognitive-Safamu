@@ -1,4 +1,4 @@
-/* Cognitive Safamu - 5x5 grid page */
+/* Cognitive Safamu - 6x6 grid page */
 * { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100vh; color: #f3e3a8;
@@ -63,7 +63,7 @@ input[type=number] { width:90px; padding:8px 10px; border-radius:10px; border:1p
 .live div:nth-child(2) { text-align:center; } .live div:last-child { text-align:right; }
 .track { height:8px; background:rgba(255,255,255,.2); border-radius:8px; overflow:hidden; margin:8px 0 14px; }
 #bar { height:100%; width:100%; background:#fff; transition:width .1s linear; }
-.board-wrap { position:relative; max-width: 360px; margin: 0 auto;}
+.board-wrap { position:relative; max-width: min(100%, 400px); margin: 0 auto;}
 .board { --n:3; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:clamp(4px,1.2vw,12px); transition:filter .2s; }
 .board.blurred { filter:blur(10px); pointer-events:none; }
 .cell { aspect-ratio:1; border-radius:clamp(8px,2vw,18px); border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.35); color:#0d2347; font:inherit; font-weight:700; cursor:pointer; padding:0; }
@@ -257,7 +257,7 @@ th { color:#e8cf85; font-size:.95rem; } td { color:#fff; }
   letter-spacing: 1px;
   color: #ffd54a;
 }
-.daily-chips { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.daily-chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 .daily-chips i {
   font-style: normal;
   padding: 7px 0;

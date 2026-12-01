@@ -273,7 +273,7 @@ let text = reason === "time"
   // Add the result sentence, then one line that tells the player why NEXT LEVEL did or did not unlock
 if (perfect) text += " No mistakes!";
 if (earned && N < MAX_GRID) text += " Next level unlocked!";
-else if (earned) text += " You finished the top level!";
+else if (earned) text += " You finished the top level! You are a Intermediate!";
 else if (!timerOk) text += " Set the timer to 55 - 60 secs to unlock the next level.";
 else text += " Find 1 - 36 in 60 secs to unlock the next level.";
 // show the finished message under the grid
@@ -387,7 +387,7 @@ $("msg").textContent = text;
 }
 
 
-/* 6x5 grid: Level 4 -  INTERMEDIATE */
+/* 6x6 grid: Level 4 -  INTERMEDIATE */
 startSafamu(6);
 
 

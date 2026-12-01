@@ -257,7 +257,7 @@ th { color:#e8cf85; font-size:.95rem; } td { color:#fff; }
   letter-spacing: 1px;
   color: #ffd54a;
 }
-.daily-chips { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.daily-chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .daily-chips i {
   font-style: normal;
   padding: 7px 0;
