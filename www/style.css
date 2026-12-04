@@ -1,0 +1,1265 @@
+ /*Background of the Webpage*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  overflow-x: hidden;     /* was "0", which does nothing */
+  background:
+  radial-gradient(circle at 20% 0%, #1a3a6e 0%, transparent 55%),
+  linear-gradient(135deg, #14294A 0%, #0B1730 50%, #050B18 100%);
+  background-attachment: fixed;
+}
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+h1, .background-text { font-size: clamp(2rem, 8vw, 5rem); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+ /* Top Bar: Navigation bar */
+ .nav
+  {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 16px clamp(16px, 4vw, 40px);
+   gap: 12px;
+   flex-wrap: wrap;
+
+   position: sticky;
+   top: 0;
+   z-index: 1000;
+   background: #0a1f3d;
+  }
+
+  .nav nav 
+  {
+   display: flex;
+   gap: 30px;
+   align-items: center;
+  }
+
+  .nav a, .socials a
+  {
+   text-decoration: none;
+   color: #f8fafc;
+   font-size: 20px;
+   letter-spacing: 1px;
+   position: relative;
+   padding-bottom: 8px;
+  }
+
+  .nav a:hover
+ {
+   color: #1e90ff;
+ }
+
+
+
+
+
+
+ /* Dropdown Menu  for Grids*/
+
+.dropdown { position: relative; display: inline-block; }
+
+.dropdown > button {
+  background: none;
+  border: none;
+  color: #ffff;
+  font: inherit;        /* copies the look of your other nav links */
+  font-size: 1.5rem;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  min-width: 240px;
+  background: #000;
+  border: 1px solid #1a1a1a;
+  border-radius: 16px;
+  z-index: 1000;
+  white-space: nowrap;
+}
+.dropdown-menu[hidden] { display: none; }
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #e8cf85;
+  text-decoration: none;
+  font-weight: 600;
+}
+.dropdown-menu a:hover { background: #0a2410; color: #4caf5a; }
+
+
+
+
+
+
+
+  /* Boxed Play button with color offset shadow */
+  .btn 
+  {
+   border: 2px solid white;
+   box-shadow: 4px 4px 0 blue;
+   padding: 10px 10px;
+  }
+
+  /* Thin line under the text*/
+  .nav a::after, .socials a::after
+  {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: blue;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  }
+
+  /* Line slides out on hover */
+  .nav a:hover::after, .socials a:hover::after 
+  {
+   transform: scaleX(1) ;
+  }
+
+  /* PLAY button keeps its box no line*/
+   .btn::after
+   {
+    display: none;
+   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /*Text Color*/
+ p{
+    color: white;
+ }
+
+  u{
+    color: white;
+ }
+
+
+  
+
+    /*Background Text*/
+    .background-text{
+                     font-size: 180px;
+                     color: black;
+                     opacity: 0.3;
+                     position: absolute;
+                     top: 50%;
+                     left:50% ;
+                     transform: translate(-50%, -25%);
+                     z-index: -1;      
+                       font-family: Georgia, 'Times New Roman', Times, serif;
+                     
+    }
+
+
+       /*Change Text Colors*/
+       .changing-text {
+          font-size: 80px;
+          animation: changeColor 3s infinite;
+       }
+          @keyframes changeColor {
+               0% {
+                    color: red;
+               }
+
+               15% {
+                    color: white;
+               }
+
+                30% {
+                    color: blue;
+               }
+
+                45% {
+                    color: green;
+               }
+
+               60% {
+                    color: yellow;
+               }
+
+               75% {
+                    color: deeppink;
+               }
+
+               100% {
+                    color: orange;
+               }
+
+             
+
+              
+
+
+       }
+
+
+   /*Play button*/
+  .playbutton{
+
+      width: auto;
+      justify-content: center;
+      margin: 20px auto 0;
+     display : flex;
+   
+    
+    
+
+                
+     
+  }
+
+ .playbutton button {
+      background-color:white ;
+      border: 4px  solid black  ;
+      padding: 10px 22px;
+      border-radius: 5px;
+      min-width: 0;
+      box-shadow: 0 0 0 blue;
+      transition: 0.8s;
+      box-sizing: border-box;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1;
+ 
+ }
+
+
+
+   button:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+
+  /*GRID RULES */
+      .grids{
+              display: grid;
+              grid-template-columns: repeat(3, max-content);
+              justify-content: center;
+              gap:40px 25px;
+              align-items: start;
+              justify-items: center;
+              width: 100%;
+              zoom: 0.625;
+       }
+       .grid-box {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          min-width: 0;
+          overflow-x: auto;
+       }
+
+       .grid-box table{
+         max-width: 100%;
+       }
+
+       .grid-box td{
+         font-size: clamp(10px, 1.8vw, 40px);
+         padding: clamp(2px, 0.5vw, 10px);
+       }
+
+       @media (max-width: 1200px) {
+         .grids {grid-template-columns: repeat(2,1fr);}
+       }
+
+       @media (max-width: 700px) {
+         .grids {grid-template-columns: 1fr ;}
+       }
+
+
+
+
+
+       /*Done Message after All Safamu Matrix Grid*/
+       .done {
+       color:  #ffd966 ;
+       text-align: center;
+       text-decoration: bold;
+       font-size: 90px;
+       max-width: 800px;
+       margin: 40px auto;
+       }
+
+
+    /*Recommendation Message of Cognitive Safamu*/
+    .recom {
+       color:  #ffd966  ;
+       text-align: center;
+       font-weight: bold;
+       font-size: 60px;
+       max-width: 800px;
+       margin: 40px auto 10px;
+        text-decoration: underline;
+
+       }
+
+
+       .recom-text{
+         color: white;
+         text-align: center;
+         font-size: 50px;
+         max-width: 700px;
+         margin: 0 auto 40px;
+       }
+
+         .recom-box {
+            width: 100%;
+            text-align: center;
+            clear: both;
+         }
+
+
+          /*Benefits of Cognitive Safamu*/
+          .benefit-box {
+            flex: 0 0 100%;
+            width: 100%;
+            text-align: center;
+            grid-column: 1 /-1;
+          }
+
+
+          .benefit-title {
+            color: #ffd966;
+            text-align: center;
+            font-size: 60px;
+            width: 100%;
+            margin: 0 auto;
+            text-decoration: underline;
+            box-sizing: border-box;
+            grid: 50px;
+            position: relative;
+            z-index: 3;
+            
+          }
+
+
+          .gallery {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 0;
+            border: 6px solid #ffd966;
+            background: #12366B;
+          }
+
+          
+          .track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+            will-change: transform;
+          }
+            
+
+
+          .slide{
+            position: relative;
+            flex: 0 0  560px;
+            aspect-ratio: 1 / 1;
+            opacity: 0.3;
+            filter: blur(2px);
+            transform: scale(0.88);
+            transition: opacity 0.6s, transform 0.6s, filter 0.6s;
+            cursor: pointer;
+          }
+
+
+          .slide.active {
+            opacity: 1;
+            filter: none;
+            transform: scale(1);
+            cursor: default;
+          }
+
+          .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+           }
+
+
+           .slide-text {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 60px 30px 25px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            opacity: 0;
+            transition: opacity 0.4s 0.25s;
+           }
+
+
+           .slide-text h3 {
+            font-size: 40px;
+            margin: 0 0 10px;
+            color: #ffd966;
+           }
+
+
+           .slide-text p {
+            font-size: 28px;
+            margin: 0;
+           }
+
+           .slide.active .slide-text{
+            opacity: 1;
+           }
+
+
+           .gal-btn{
+            position: absolute;
+            top: 50%;
+            width: 70px;
+            height: 70px;
+            margin-top: -35px;
+            border: none;
+            font-size: 36px;
+            cursor: pointer;
+            background: #ffd966;
+            z-index: 2;
+            transition:transform 0.15s ;
+           }
+
+
+           .gal-btn:hover{
+            transform: scale(1.1);
+           }
+
+           .prev-btn{
+            left: 25px;
+           }
+
+           .next-btn{
+            right: 25px;
+           }
+
+
+
+
+
+
+           .click-badge{
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #0a1f4d;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            z-index: 2;
+            transition: opacity 0.4s;
+           }
+
+           .click-badge.hidden{
+            opacity: 0;
+            pointer-events: none;
+           }
+
+
+           .counter{
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            padding: 4px 12px;
+            background: #fff7e0;
+            font-size: 20px;
+            z-index: 2;
+           }
+           
+         
+          
+
+
+
+          /*Here, We Train the Brain Cognitivity*/
+           .background-text1{
+                     position: absolute;
+                     color: black;
+                     top: 1;
+                     left: 0;
+                     width: 100%;
+                     text-align: center;
+
+                     font-size: 280px;
+                     font-weight: bold;
+                      font-family: Georgia, 'Times New Roman', Times, serif;
+                     
+                     z-index: 0;  
+                     pointer-events: none; 
+                     opacity: 0.35;
+           }
+
+
+
+           /*Designed by Kendrick Mufasa*/
+                      .background-text2{
+                       position: absolute;
+                     color: black;
+                     top: 1;
+                     left: 0;
+                     width: 100%;
+                     text-align: center;
+
+                     font-size: 50px;
+                     font-weight: bold;
+                     
+                     z-index: 0;  
+                     pointer-events: none; 
+                     opacity: 0.65;
+
+                     text-decoration: line-through ;
+                     font-style: oblique;
+                     font-family: Georgia, 'Times New Roman', Times, serif;
+                     
+           }
+
+
+
+
+
+ /*3 x 3 SAFAMU GRID MATRIX*/
+        .safamu-3grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-3grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: left;
+       font-size: 36px;
+       font-weight: bold;
+       transition: 0.9s;
+       
+  }
+  .safamu-3grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+     
+   
+
+
+
+
+
+
+
+
+
+  /*4 x 4 SAFAMU GRID MATRIX*/
+        .safamu-4grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-4grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-4grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+   
+
+
+
+
+
+ /*5 x 5 SAFAMU GRID MATRIX*/
+        .safamu-5grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-5grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-5grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+
+
+
+   /*6 x 6 SAFAMU GRID MATRIX*/
+        .safamu-6grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-6grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-6grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+ 
+ /*7 x 7 SAFAMU GRID MATRIX*/
+        .safamu-7grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-7grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-7grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+   /*8 x 8 SAFAMU GRID MATRIX*/
+        .safamu-8grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-8grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-8grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+
+
+    /*9 x 9 SAFAMU GRID MATRIX*/
+        .safamu-9grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-9grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-9grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+
+
+/*10 x 10 SAFAMU GRID MATRIX*/
+        .safamu-10grid{
+       border-spacing: 8px;
+       margin: 0;
+       transition: 0.8s;
+        }
+
+  .safamu-10grid td{
+      background-color:white;
+       width: 80px;
+       height: 55px;
+       border-radius: 12px;
+       text-align: center;
+       vertical-align: middle;
+       font-size: 50px;
+       font-weight: bold;
+       transition: 0.9s;
+  }
+  .safamu-10grid td:hover{
+     transform: translate(-4px,-4px);
+  box-shadow: 10px 10px 0px blue;
+ 
+
+   }
+
+
+
+
+
+
+
+
+
+
+
+ /* Bottom Bar */
+ .footer 
+ {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   width: 100%;
+   box-sizing: border-box;
+   padding: 30px 40px;
+   margin-top: 100px;
+   background: #0a1f3d;
+ }
+
+
+
+
+ /* LEFT SIDE */
+ .footer-left 
+ {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+ }
+ 
+
+
+  /* RIGHT SIDE */
+ .footer-right 
+ {
+  display: flex;
+  align-items: center;
+ } 
+
+ 
+
+
+ /* Copyright sits underneath the name */
+ .copyright
+ {
+
+   margin-top: 6px;
+   font-size: 20px;
+   color: white;
+   opacity: 0.8;
+   margin: 0;
+ }
+
+
+
+ /* Socials links in a row*/
+ .socials 
+ {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 18px;
+   font-weight: bold;
+
+ }
+
+ .socials a
+ {
+
+   color: white;
+   font-size: 16px;
+   font-weight: bold;
+   text-decoration: none;
+   transition: color 0.3s ease;
+   letter-spacing: 1px;
+ }
+
+ .socials a:hover
+ {
+   color: #1e90ff;
+ }
+
+
+
+
+
+
+
+
+ /* Logo text, used in the header and footer */
+  .logo{
+ font-size: 25px;
+ font-weight: 800;
+ color: white;
+ letter-spacing: 1px;
+ }
+
+ /* The word wrapped in <span> get a different color */
+ .logo span{
+   color: #ffd966;
+ }
+ 
+
+
+
+
+
+@media (max-widt: 1024px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    text-align: center;
+  }
+
+  nav, nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  main, selection, header, footer, div{
+    max-width: 100%;
+  }
+
+  h1, h2, h3, p, a {
+    text-align: center;
+  }
+
+  img, canva, table {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
+
+
+
+@media (max-width: 600px) {
+  .nav { padding: 12px 16px; }
+  .nav a, .nav button { font-size: 0.95rem; }
+  .dropdown-menu { right: 0; max-width: 90vw; }   /* keeps the Grids menu on screen */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+  --bg: #101D35;
+  --card: #192D4B;
+  --accent: #FFD43B;
+  --cell: #FFFFFF;
+  --text: #F5F7FA;
+  --text-2: #B8C7DA;
+}
+
+
+
+
+
+/* Card titles and text: gold, not dark */
+.grids > * {
+  color: var(--accent);
+  text-align: center;
+  background: linear-gradient(160deg, #1f3a63, #162946);
+  border: 1px solid rgba(255, 212, 59, 0.25);
+  border-radius: 20px;
+  
+}
+
+/* Only the numbers inside the cells are dark */
+.grids td,
+.grids .cell {
+  color: #000;
+}
+
+
+
+
+
+/* Gold PLAY button */
+.grids button {
+  background: var(--accent);
+  color: #101D35;
+  border: none;
+  border-radius: 10px;
+ 
+  font-weight: 700;
+  cursor: pointer;
+}
+.grids button:hover { filter: brightness(1.1); }
+
+
+
+
+
+
+
+/* 2. Cards start at the same top and match heights in each row */
+.grids {
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* 3. Same padding and spacing inside every card */
+.grids > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+/* 4. PLAY buttons: same width, pinned to the bottom of each card */
+.grids button {
+  width: 100%;
+  max-width: 160px;
+  margin-top: auto;
+}
+
+
+
+
+/* Background Text for "WELOME TO COGNITIVE SAFAMU */
+.background-text {
+  color: #A9BED5 !important;
+  opacity: 0.5 !important;
+  z-index: -1 !important;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+.hero-card {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 40px auto 24px;
+  padding: 36px 32px;
+
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.hero-brand {
+  color: #FFD43B;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 20px;
+}
+
+.hero-sub {
+  color: #C5D3EA;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hero-desc {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+  text-align: center;
+  color: #fff;
+  font-size: 2.1rem;
+  line-height: 1.7;
+}
+
+
+
+
+
+
+
+/* WELCOME INTRODUCTION TEXT */
+.welcome-intro{
+  position:relative;
+  height:0;                 /* takes no space, so nothing is pushed down */
+  margin:0; padding:0;
+  animation:welcomeFade 1s ease both;
+}
+.spin-badge{
+  position:absolute;
+  right:40px;               /* distance from the right edge */
+  top:40px;                 /* moves the circle up or down */
+  width : 220px; height: 220px;
+  display:flex; justify-content:center; align-items:center;
+  border-radius:50%; background: #192D4B;  
+  box-shadow: 0 0 35px rgba(255,212,59,.25);
+}
+.spin-ring{
+  position:absolute; inset:0; width:100%; height:100%;
+  animation:ringSpin 14s linear infinite;
+}
+.spin-ring text{
+  fill:#FFD43B; font-size:19px; font-weight:700;
+  font-family:inherit;
+}
+.spin-brain{
+  font-size:78px; line-height:1;
+  animation:brainPulse 2.4s ease-in-out infinite;
+}
+.welcome-title{
+  color:#FFD43B; font-size:1.5rem; letter-spacing:2px;
+  margin:20px 0 6px;
+}
+.welcome-by{
+  color:#F5F7FA; font-size:1.15rem; letter-spacing:4px; margin:0;
+}
+@keyframes ringSpin{ to{ transform:rotate(360deg); } }
+@keyframes brainPulse{ 50%{ transform:scale(1.12); } }
+@keyframes welcomeFade{ from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:none;} }
+
+
+
+
+
+
+/* ---------- intro loader ---------- */
+#introLoader{
+  position:fixed; inset:0; background:#000; z-index:99999;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:24px;
+  transition:opacity .8s ease, visibility .8s;
+}
+#introLoader.done{ opacity:0; visibility:hidden; }
+#introLoader .intro-box{ text-align:center; }
+#introLoader h1{
+  font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+  font-size:clamp(22px,6vw,44px);
+  letter-spacing:.18em; line-height:1.4; font-weight:400;
+  color:#fff; margin:0; visibility:hidden;
+  text-shadow:0 0 12px rgba(255,255,255,.6);
+}
+#introLoader #introBy{
+  font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;
+  font-size:clamp(14px,3vw,24px);
+  letter-spacing:.3em; font-weight:400;
+  color:#fff; margin:18px 0 0; visibility:hidden;
+  text-shadow:0 0 10px rgba(255,255,255,.5);
+}
+#introLoader .intro-ch{
+  display:inline-block; opacity:0; transform:translateY(14px);
+  animation:introIn .5s ease forwards;
+}
+@keyframes introIn{ to{ opacity:1; transform:none; } }
+
+/* ---------- rotating circle on phones ---------- */
+@media (max-width: 768px){
+  .welcome-intro{
+    height:auto;
+    display:flex; justify-content:center;
+    padding:16px 0 4px;
+  }
+  .spin-badge{
+    position:relative;
+    top:auto; right:auto;
+    width:130px; height:130px;
+  }
+  .spin-brain{ font-size:46px; }
+}
+
+#introLoader .intro-word{
+  display:inline-block;
+  white-space:nowrap;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
